@@ -13,5 +13,5 @@ top3 = [t[0] for t in top3.index]
 bottom3 = ids.value_counts().sort_values(ascending=True)[0:3]
 bottom3 = [b[0] for b in bottom3.index]
 
-print(top3[0]*top3[1]*top3[2])
-print(bottom3[0]*bottom3[1]*bottom3[2])
+print(f"Part 1 solution {top3[0]*top3[1]*top3[2]}")
+print(f"Part 2 solution {bottom3[0]*bottom3[1]*bottom3[2]}")
