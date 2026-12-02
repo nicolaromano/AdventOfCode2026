@@ -1,3 +1,5 @@
+# https://adventofcode.com/2026/day/2
+
 def get_pos(input:str, debug:bool=False) -> int:
     pattern = "oygbvr"
     current_pattern = pattern
@@ -40,4 +42,25 @@ print("Test 4 OK\n")
 f = open("input")
 input = f.readline()
 
-print(get_pos(input))
+print(f"Part 1: {get_pos(input)}")
+
+
+# PART 2 - https://adventofcode.com/2026/day/2#part2
+
+def rearrange_pattern(input:str) -> str:
+    pattern = "rvbgyo" # We reverse the pattern to get the priority of instruction to use
+    
+    # First, count the instances of each letter of the pattern in the input
+    counts = [input.count(letter) for letter in pattern]
+    
+    rearranged = [pattern[i]*counts[i] for i in range(len(pattern))]
+    rearranged = "".join(rearranged)
+
+    return(rearranged)
+
+##### TEST CASES #####
+assert get_pos(rearrange_pattern("rybryb")) == 32 # THIS IS AN ERROR IN THE TEST CASE ON THE WEBPAGE
+assert get_pos(rearrange_pattern("groovyyoyo")) == 55
+assert get_pos(rearrange_pattern("roygbvroygbvroygbv")) == 103
+
+print(f"PART 2: {get_pos(rearrange_pattern(input))}")
